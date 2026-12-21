@@ -8,7 +8,11 @@
 <meta name="description" content="本应用的隐私政策。">
 <style>
 :root{--brand:#3F51B5;--brand2:#7C4DFF;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--bg:#f6f7fb;
-  --measure:92ch}
+  /*  --measure = **固定 px**（ 不用 ch）：
+     ch 按「元素自身字号」计算 ⇒ 同一个 92ch 在 h2(21px)/p(16px)/table(14px)/footer(13px)
+     下算出 1071/927/811/753 px 四种宽度 ⇒ 居中后各元素左边界各不相同（实测 105/176/234/263）。
+     固定 px ⇒ .wrap 的所有直接子元素共用同一 max-width ⇒ 左边界与宽度**完全一致**。 */
+  --measure:920px}
 *{box-sizing:border-box}
 body{font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
   margin:0;padding:24px 16px 64px;background:var(--bg);color:var(--ink);line-height:1.75}
@@ -31,9 +35,15 @@ li{margin:5px 0}
 blockquote{margin:12px 0;padding:10px 14px;background:#f3f4f6;border-left:4px solid var(--brand);
   border-radius:0 6px 6px 0;color:#374151}
 blockquote p{margin:4px 0}
-code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:13px}
-table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px}
-th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+code{background:#f3f4f6;padding:2px 5px;border-radius:4px;font-size:13px;
+  /*  允许长标识符在必要时断行（ 不改任何文字，只改断行点） */
+  overflow-wrap:anywhere;word-break:break-word}
+table{border-collapse:collapse;width:100%;margin:14px 0;font-size:14px;
+  /*  表格宽度必须 == 正文列宽 ⇒ 必须允许单元格内长标识符断行，
+     否则表格的 min-content 宽度会顶开容器（如 REQUEST_IGNORE_BATTERY_OPTIMIZATIONS） */
+  table-layout:auto;max-width:100%}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top;
+  overflow-wrap:anywhere;word-break:break-word}
 th{background:#f3f4f6;font-weight:600}
 pre{background:#111827;color:#e5e7eb;padding:14px;border-radius:8px;overflow-x:auto;font-size:13px}
 a{color:var(--brand)}
@@ -48,7 +58,6 @@ footer{margin-top:32px;padding-top:16px;border-top:1px solid var(--line);color:v
 <h1>隐私政策 — 自动打卡（AutoClockIn）</h1>
 <div class="sub">包名 com.qsafety.autoclockin · 适用版本 v1.1.0 · 生效日期 2026-12-20</div>
 </header>
-<h2>隐私政策 —— 自动打卡（AutoClockIn）</h2>
 
 <blockquote><strong>应用名称</strong>：自动打卡（AutoClockIn）</blockquote>
 <blockquote><strong>包名</strong>：<code>com.qsafety.autoclockin</code></blockquote>
